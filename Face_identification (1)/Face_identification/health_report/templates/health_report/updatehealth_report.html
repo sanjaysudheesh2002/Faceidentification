@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Update Health Report</title>
+  <style>
+      body {
+          font-family: Arial, sans-serif;
+          background-color: #f8f9fa;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          min-height: 100vh;
+          margin: 0;
+      }
+
+      .form-container {
+          background: #fff;
+          padding: 25px 35px;
+          border-radius: 10px;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+          width: 400px;
+      }
+
+      h2 {
+          text-align: center;
+          margin-bottom: 20px;
+          color: #333;
+      }
+
+      label {
+          display: block;
+          margin-bottom: 5px;
+          font-weight: bold;
+          color: #555;
+      }
+
+      input[type="text"],
+      input[type="number"],
+      input[type="tel"],
+      input[type="file"] {
+          width: 100%;
+          padding: 10px;
+          margin-bottom: 15px;
+          border: 1px solid #333;
+          border-radius: 5px;
+          font-size: 14px;
+      }
+
+      input[type="file"] {
+          padding: 5px;
+      }
+
+      .gender-options {
+          margin-bottom: 15px;
+      }
+
+      .gender-options label {
+          font-weight: normal;
+          margin-right: 10px;
+      }
+
+      button {
+          width: 100%;
+          padding: 10px;
+          border: 1px solid #333;
+          background-color: transparent;
+          color: #333;
+          font-size: 16px;
+          font-weight: bold;
+          border-radius: 5px;
+          cursor: pointer;
+          transition: 0.3s;
+      }
+
+      button:hover {
+          background-color: #333;
+          color: white;
+      }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Update Health Report</h2>
+
+    <form action="" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label for="name">Patient Name:</label>
+        <input id="name" name="name" type="text" value="{{ x.name }}" required>
+
+        <label for="phonenumber">Phone Number:</label>
+        <input id="phonenumber" name="phonenumber" type="tel" pattern="[0-9]{10}" maxlength="10" value="{{ x.phonenumber }}" required>
+
+        <label>Gender:</label>
+        <div class="gender-options">
+            <label>
+                <input type="radio" name="gender" value="Male" {% if x.gender == "Male" %}checked{% endif %}> Male
+            </label>
+            <label>
+                <input type="radio" name="gender" value="Female" {% if x.gender == "Female" %}checked{% endif %}> Female
+            </label>
+            <label>
+                <input type="radio" name="gender" value="Other" {% if x.gender == "Other" %}checked{% endif %}> Other
+            </label>
+        </div>
+
+        <label for="blood_pressure">Blood Pressure:</label>
+        <input id="blood_pressure" name="blood_pressure" type="text" pattern="^\d{2,3}/\d{2,3}$" title="Format: 120/80" value="{{ x.blood_pressure }}" required>
+
+        <label for="sugar_level">Sugar Level (mg/dL):</label>
+        <input id="sugar_level" name="sugar_level" type="number"  value="{{ x.sugar_level }}" required>
+
+        <label for="cholesterol_level">Cholesterol Level (mg/dL):</label>
+        <input id="cholesterol_level" name="cholesterol_level" type="number" value="{{ x.cholesterol_level }}">
+
+        <label for="heart_rate">Heart Rate (bpm):</label>
+        <input id="heart_rate" name="heart_rate" type="number"  value="{{ x.heart_rate }}">
+
+        <label for="weight">Weight (kg):</label>
+        <input id="weight" name="weight" type="number" step="0.1" value="{{ x.weight }}">
+
+        <label for="height">Height (cm):</label>
+        <input id="height" name="height" type="number" step="0.1"  value="{{ x.height }}">
+
+        <label for="bmi">BMI:</label>
+        <input id="bmi" name="bmi" type="number" step="0.1"  value="{{ x.bmi }}">
+
+        <label for="other_notes">Upload other note (Image/etc.):</label>
+        <input id="other_notes" name="file" type="file">
+
+        <button type="submit">Update</button>
+    </form>
+  </div>
+</body>
+</html>

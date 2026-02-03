@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reply Form</title>
+    <style>
+        :root {
+            --primary: #e63946;
+            --primary-dark: #c1121f;
+            --white: #ffffff;
+            --text-dark: #333333;
+            --border: #dee2e6;
+            --bg-light: #f8f9fa;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, var(--bg-light), #e9ecef);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 600px;
+            border-top: 4px solid var(--primary);
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        textarea {
+            resize: none;
+            height: 150px;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            background-color: var(--primary);
+            color: var(--white);
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 6px;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        .back-home:hover {
+            background-color: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Reply to Health Report</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <label for="reply">Your Reply:</label>
+            <textarea id="reply" name="reply" placeholder="Type your reply here..."></textarea>
+
+            <button type="submit">Submit Reply</button>
+        </form>
+
+        <a href="/temp/medical_expert/" class="back-home">Back to Home</a>
+    </div>
+</body>
+</html>
